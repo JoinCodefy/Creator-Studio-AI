@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --studio-bg: #07090d;
+  --studio-surface: #0d1017;
+  --studio-elevated: #141923;
+  --studio-control: #1a2130;
+  --studio-well: #05070a;
+  --studio-border: rgba(255, 255, 255, 0.075);
+  --studio-border-strong: rgba(255, 255, 255, 0.14);
+  --studio-accent: #3b82f6;
+  --studio-indigo: #6366f1;
+  --studio-violet: #8b5cf6;
+  --studio-success: #10b981;
+  --studio-warning: #f59e0b;
+  --studio-danger: #ef4444;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.18) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.55);
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--studio-bg);
+  color: #f8fafc;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Primary surface container with hairline inner highlight */
+.studio-card {
+  background: linear-gradient(180deg, rgba(20, 25, 35, 0.92) 0%, rgba(13, 16, 23, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Interactive elevated panel surface */
+.studio-elevated {
+  background-color: #141923;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* Frosted obsidian bar */
+.studio-glass {
+  background: rgba(11, 14, 21, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Recessed well (track lanes, monitor frame, inset boxes) */
+.studio-well {
+  background-color: #06080c;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Transparent alpha grid for monitor & sticker preview */
+.studio-checkerboard {
+  background-color: #05070a;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.studio-hero-mesh {
+  background:
+    radial-gradient(620px circle at 8% 0%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(500px circle at 92% 100%, rgba(16, 185, 129, 0.1), transparent 55%),
+    linear-gradient(180deg, rgba(20, 25, 36, 0.96) 0%, rgba(11, 14, 21, 0.98) 100%);
+}
+
+.studio-input {
+  background-color: #07090d;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #f8fafc;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.studio-input:focus {
+  outline: none;
+  background-color: #090c12;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.24);
+}
+
+/* Precision studio slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 18px;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 2px solid #3b82f6;
+  margin-top: -4px;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.55);
+  transition: transform 100ms ease, border-color 100ms ease;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.16);
+  border-color: #818cf8;
+}
+
+input[type="checkbox"] {
+  accent-color: #6366f1;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-studio-in {
+  animation: modalEnter 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes progressFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.studio-progress-flow {
+  background-size: 200% 100%;
+  animation: progressFlow 1.6s linear infinite;
+}

@@ -1,0 +1,26 @@
+# Local runtime user data, credentials & caches (NEVER commit or deploy owner secrets)
+Creator-Studio-AI/
+backend/assets/bin/
+*.db
+*.sqlite*
+.secrets*
+*.log
+.env
+.env.*
+!.env.example
+
+# Python / PyInstaller
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build_windows/
+dist_windows/
+
+# Frontend build / deps
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.vercel/
+
+.vercel

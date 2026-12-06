@@ -1,0 +1,20 @@
+# Keep local videos, databases, secrets, Python env, and 1.6 GB desktop builds out of Vercel uploads
+Creator-Studio-AI/
+.venv/
+.pytest_cache/
+backend/
+desktop/
+build_windows/
+dist_windows/
+docs/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.vercel/
+*.db
+*.sqlite*
+*.log
+.secrets*
+.env
+.env.*
+!.env.example
